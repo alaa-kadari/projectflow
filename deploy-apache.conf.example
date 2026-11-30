@@ -1,0 +1,26 @@
+# Example Apache vhost: serves the built React app and mounts the PHP API at /api.
+# Enable modules first:  a2enmod rewrite alias
+<VirtualHost *:80>
+    ServerName projectflow.example.com
+    DocumentRoot /var/www/projectflow/frontend/dist
+
+    <Directory /var/www/projectflow/frontend/dist>
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    # /api/... -> backend/public/index.php
+    Alias /api /var/www/projectflow/backend/public
+    <Directory /var/www/projectflow/backend/public>
+        AllowOverride All
+        Require all granted
+        RewriteEngine On
+        RewriteCond %{REQUEST_FILENAME} !-f
+        RewriteRule ^ /api/index.php [L]
+    </Directory>
+
+    # Keep secrets and source out of the web root
+    <DirectoryMatch "/backend/(src|scripts|storage)">
+        Require all denied
+    </DirectoryMatch>
+</VirtualHost>
