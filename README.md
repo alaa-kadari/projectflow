@@ -6,6 +6,35 @@ Features: registration/login with sessions, workspaces with roles (admin / manag
 tasks (priority, status, assignee, due date), a drag-and-drop **Kanban board**, comments, notifications, an activity feed,
 a dashboard, analytics charts, team management, **invite teammates by email**, **password reset and email verification**, and a responsive layout.
 
+<p align="center"><img src="docs/screenshots/01-dashboard.png" alt="ProjectFlow dashboard" width="900"></p>
+
+## Screenshots
+
+### Kanban board
+Drag tasks between *To do*, *In progress*, *Review* and *Done*. The card moves instantly and is saved on the server; if the server refuses (for example a member moving someone else's task) it snaps back.
+
+![Kanban board](docs/screenshots/02-kanban-board.png)
+
+### Task details and comments
+Status, priority, assignee, due date and a comment thread for each task. Members can only change the status of their own tasks; managers and admins can edit everything.
+
+![Task details](docs/screenshots/03-task-details.png)
+
+### Analytics
+Tasks by status and priority, tasks completed per day, workload per person and a per-project report.
+
+![Analytics](docs/screenshots/04-analytics.png)
+
+### Team and invitations
+Admins invite teammates by email, choose their role, and manage pending invitations (resend or cancel).
+
+![Team and invitations](docs/screenshots/05-team-invitations.png)
+
+### Responsive
+The layout adapts to phones.
+
+<img src="docs/screenshots/06-mobile-dashboard.png" alt="Mobile dashboard" width="300">
+
 ```
 projectflow/
 ├── database/schema.sql        MySQL tables
